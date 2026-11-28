@@ -37,6 +37,24 @@ the URL at a locally running `stratuxrun` from `../roastbeef`.
 **Release/version bump:** edit `versionCode` and `versionName` in `app/build.gradle.kts`.
 Commit as `update to v<versionName> (<versionCode>)`, for example `update to v1.4.1 (9)`.
 
+## CI/CD (`.github/workflows/`)
+
+- **`ci.yml`** runs on PRs, on pushes to `main` and by hand. It runs `assembleDebug` and
+  `testDebugUnitTest`, plus `lintDebug`, which only reports for now
+  (`continue-on-error: true`). It uploads the debug APK and the reports as artifacts. It
+  uses JDK 17 (needed by AGP 8.x).
+- **`release.yml`** runs when you push a tag `X.Y.Z` that equals `versionName`; it fails
+  if they differ. It builds a **signed** release APK and AAB and creates a **draft** GitHub
+  release (`RB-Avionics-X.Y.Z.apk/.aab`). Publishing the draft and uploading to the Play
+  Store are done by hand.
+- Signing: `app/build.gradle.kts` reads `RB_KEYSTORE_FILE`, `RB_KEYSTORE_PASSWORD`,
+  `RB_KEY_ALIAS` and `RB_KEY_PASSWORD` from the environment. Without them, the release
+  build is unsigned, so local builds work unchanged. Required repo secrets:
+  `RB_KEYSTORE_BASE64` (`base64 -w0 release.jks`), `RB_KEYSTORE_PASSWORD`,
+  `RB_KEY_ALIAS` and `RB_KEY_PASSWORD`. Never commit the keystore (`*.jks` is gitignored).
+- Release flow: bump `versionCode`/`versionName` → commit `update to vX.Y.Z (N)` →
+  `git tag X.Y.Z && git push origin main X.Y.Z`.
+
 ## Important: the root `src/` folder is stale
 
 `settings.gradle.kts` only includes `:app`. The top-level `src/` tree, `proguard-rules.pro`
