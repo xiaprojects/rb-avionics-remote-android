@@ -26,6 +26,8 @@
     <string name="back_button_title">Back button behaviour</string>
     <string name="api_timeout_title">API timeout (seconds)</string>
     <string name="keep_screen_on_title">Keep screen always on</string>
+    <string name="wifi_only_title">Use Wi-Fi only</string>
+    <string name="wifi_only_summary">Send all traffic over Wi-Fi even when it has no internet, so the RB device stays reachable while mobile data is on.</string>
 
     <!-- Settings Preferences -->
     <string name="settings_timeout">Timeout in seconds for settings button</string>

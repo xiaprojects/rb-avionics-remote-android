@@ -25,7 +25,7 @@
         <SeekBarPreference
             app:key="apiTimeout"
             app:defaultValue="10"
-            app:min="0"
+            app:min="1"
             android:max="60"
             android:title="@string/api_timeout_title"
             app:iconSpaceReserved="false"
@@ -34,6 +34,13 @@
         <SwitchPreferenceCompat
             app:key="keepScreenOn"
             app:title="@string/keep_screen_on_title"
+            app:iconSpaceReserved="false"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="wifiOnly"
+            app:title="@string/wifi_only_title"
+            app:summary="@string/wifi_only_summary"
             app:iconSpaceReserved="false"
             app:defaultValue="true" />
 

@@ -23,6 +23,8 @@
     <string name="back_button_title">Comportement du bouton Retour</string>
     <string name="api_timeout_title">Délai d\'attente de l\'API (secondes)</string>
     <string name="keep_screen_on_title">Garder l\'écran toujours allumé</string>
+    <string name="wifi_only_title">Utiliser uniquement le Wi-Fi</string>
+    <string name="wifi_only_summary">Faire passer tout le trafic par le Wi-Fi même sans internet, pour que l\'appareil RB reste joignable avec les données mobiles activées.</string>
 
     <!-- Settings Preferences -->
     <string name="settings_timeout">Délai d\'attente en secondes pour le bouton de paramètres</string>

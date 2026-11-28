@@ -45,6 +45,8 @@ class SplashScreenActivity : ComponentActivity() {
         const val LAST_ACCEPTED_SSL_PROBLEM_USL = "last_accepted_ssl_error_url"
         const val API_TIMEOUT = "apiTimeout"
         const val KEEP_SCREEN_ON = "keepScreenOn"
+        const val WIFI_ONLY = "wifiOnly"
+        const val DEFAULT_API_TIMEOUT_SECONDS = 10
     }
 
     object ExtraBundleConst {
@@ -61,6 +63,10 @@ class SplashScreenActivity : ComponentActivity() {
     private lateinit var rotateAnim: Animation
 
     private lateinit var splashscreen: SplashScreen
+
+    companion object {
+        private const val WIFI_BIND_WAIT_MS = 3000L
+    }
 
     private val prefs by lazy { PreferenceManager.getDefaultSharedPreferences(this) }
 
@@ -127,6 +133,9 @@ class SplashScreenActivity : ComponentActivity() {
                 showUrlEditor()
                 return@launch;
             }
+            // When "Wi-Fi only" is on, wait for the process to bind to Wi-Fi first.
+            // Otherwise the probe could go out over mobile data and fail.
+            WifiNetworkBinder.awaitBound(WIFI_BIND_WAIT_MS)
             val connected = checkServerConnection(url)
             if (connected) {
                 delay(500)
@@ -176,34 +185,40 @@ class SplashScreenActivity : ComponentActivity() {
                 .path(resources.getString(R.string.apiRelUrl))
                 .build()
             
-            val timeoutSeconds = try {
-                prefs.getString(SettingsConst.API_TIMEOUT, "30")?.toLong() ?: 30L
-            } catch (e: Exception) {
-                30L
-            }
+            val timeoutSeconds = readApiTimeoutSeconds()
             
             val client = getUnsafeOkHttpClient(timeoutSeconds)
 
             val request = Request.Builder().url(uri.toString()).build()
-            val response = client.newCall(request).execute()
-            
-            if (response.code == 200) {
-                val bodyString = response.body?.string() ?: return@withContext false
+            client.newCall(request).execute().use { response ->
+                if (response.code != 200) return@use false
+                val bodyString = response.body?.string() ?: return@use false
                 val jsonArray = JSONArray(bodyString)
-                
-                if (jsonArray.length() == 0) return@withContext false
-                
+                if (jsonArray.length() == 0) return@use false
+
                 val firstItem = jsonArray.getJSONObject(0)
-                firstItem.has("Name") && 
-                        firstItem.has("FrequencyActive") && 
+                firstItem.has("Name") &&
+                        firstItem.has("FrequencyActive") &&
                         firstItem.has("FrequencyStandby")
-            } else {
-                false
             }
         } catch (e: Exception) {
             e.printStackTrace()
             false
         }
+    }
+
+    /**
+     * SeekBarPreference stores an Int. Older builds read it as a String, which always failed.
+     * A value of 0 would mean "no timeout" in OkHttp, so clamp it to at least 1 second.
+     */
+    private fun readApiTimeoutSeconds(): Long {
+        val value = try {
+            prefs.getInt(SettingsConst.API_TIMEOUT, SettingsConst.DEFAULT_API_TIMEOUT_SECONDS)
+        } catch (e: ClassCastException) {
+            prefs.getString(SettingsConst.API_TIMEOUT, null)?.toIntOrNull()
+                ?: SettingsConst.DEFAULT_API_TIMEOUT_SECONDS
+        }
+        return value.coerceAtLeast(1).toLong()
     }
 
     private fun showUrlEditor() {

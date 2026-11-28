@@ -23,6 +23,8 @@
     <string name="back_button_title">Verhalten der Zurück-Taste</string>
     <string name="api_timeout_title">API-Timeout (Sekunden)</string>
     <string name="keep_screen_on_title">Bildschirm immer eingeschaltet lassen</string>
+    <string name="wifi_only_title">Nur WLAN verwenden</string>
+    <string name="wifi_only_summary">Den gesamten Datenverkehr über WLAN leiten, auch ohne Internet, damit das RB-Gerät bei aktiven mobilen Daten erreichbar bleibt.</string>
 
     <!-- Settings Preferences -->
     <string name="settings_timeout">Timeout in Sekunden für die Einstellungen-Schaltfläche</string>

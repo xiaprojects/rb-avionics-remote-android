@@ -23,6 +23,8 @@
     <string name="back_button_title">Comportamento tasto indietro</string>
     <string name="api_timeout_title">Timeout API (secondi)</string>
     <string name="keep_screen_on_title">Mantieni lo schermo sempre acceso</string>
+    <string name="wifi_only_title">Usa solo Wi-Fi</string>
+    <string name="wifi_only_summary">Usa sempre il Wi-Fi anche se non ha internet, così il dispositivo RB resta raggiungibile con i dati mobili attivi.</string>
 
     <!-- Settings Preferences -->
     <string name="settings_timeout">Timeout in secondi per il tasto impostazioni</string>
