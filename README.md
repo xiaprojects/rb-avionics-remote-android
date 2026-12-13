@@ -12,3 +12,7 @@ RB-Avionics Remote Viewer and Controller for Android
 ## Remote display
 - Primary display: http://192.168.10.1/RB-01
 - Secondary display: http://192.168.10.1/RB-01
+
+## Floating app-switch button
+Optional one-tap button to switch between RB-Avionics and another app (e.g. EasyVFR4) in flight.
+Setup and test tutorial: [docs/app-switch-button.md](docs/app-switch-button.md)

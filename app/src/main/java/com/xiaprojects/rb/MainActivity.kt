@@ -191,6 +191,12 @@ class MainActivity : FullScreenWebViewActivity() {
         const val APP_URL = "app_url"
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Start the floating app-switch button from the foreground (Android 12+ refuses it from the background)
+        AppSwitchService.sync(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         //
         super.onCreate(savedInstanceState)

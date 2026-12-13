@@ -97,7 +97,25 @@ Launch flow: `SplashScreenActivity` → (`SettingsActivity` | `MainActivity` [+ 
   - `SecondActivity`: the same WebView on a secondary display (`singleTask`, own task affinity).
 - **`SettingsActivity.kt`** is a `PreferenceFragmentCompat` over `res/xml/root_preferences.xml`.
   It confirms before setting the settings-button timeout to ≤1 s, because the button would
-  then be practically unreachable. It shows the app version.
+  then be practically unreachable. It shows the app version. It fills the app-switch
+  target list with the launchable apps (pre-selects one whose package contains `easyvfr`)
+  and, when the switch is turned on without permission, opens the system
+  "Display over other apps" screen.
+- **`AppSwitchService.kt`**: optional floating app-switch button (`appSwitchButton`, off by
+  default), asked for by the owner to switch to EasyVFR4 and back in flight with one tap,
+  because edge swipes / Recents double-tap are not precise enough in turbulence.
+  - A `specialUse` foreground service adds a 72dp `TYPE_APPLICATION_OVERLAY` button.
+    Tap = switch; a tap never moves it. Long-press (800 ms) then drag = move; the position
+    is saved (`appSwitchButtonX/Y`). Taps within 1 s are ignored (turbulence double-hits).
+  - `AppForegroundTracker` (registered in `RBApplication`) counts our resumed activities on
+    the main display (ignores `SecondActivity`). RB in front → launch `appSwitchTarget`
+    (`getLaunchIntentForPackage`); otherwise → bring the last RB activity back with
+    `NEW_TASK | REORDER_TO_FRONT` (the WebView is not reloaded).
+  - `AppSwitchService.sync()` starts/stops it to match the preference and the overlay
+    permission. It runs from `MainActivity.onResume`, `SettingsActivity.onResume` and the
+    preference listener in `RBApplication`, always while we are in the foreground, because
+    Android 12+ refuses a foreground-service start from the background. Starting activities
+    from the background works because the app holds `SYSTEM_ALERT_WINDOW`.
 
 ### Preferences (default SharedPreferences)
 
@@ -108,6 +126,9 @@ Launch flow: `SplashScreenActivity` → (`SettingsActivity` | `MainActivity` [+ 
 | `apiTimeout` | Int (SeekBar 1–60) | 10 | Probe timeout in seconds. It is an **Int**: read it with `getInt` (`readApiTimeoutSeconds()`) |
 | `keepScreenOn` | Boolean | true | `FLAG_KEEP_SCREEN_ON` |
 | `wifiOnly` | Boolean | true | Bind the process to Wi-Fi even when it has no internet |
+| `appSwitchButton` | Boolean | false | Show the floating app-switch button (needs "Display over other apps") |
+| `appSwitchTarget` | String (package) | — (auto: first `*easyvfr*`) | App the button opens, e.g. EasyVFR4 |
+| `appSwitchButtonX` / `appSwitchButtonY` | Int (px) | right edge, middle | Saved button position (not in the settings screen) |
 | `settingsTimeout` | Int (SeekBar 0–10) | 5 | Seconds before the settings button fades out |
 | `last_accepted_ssl_error_url` | String | — | URL whose cert error the user already accepted |
 
@@ -122,6 +143,13 @@ and translate it in every `values*/` folder.
 - `usesCleartextTraffic="true"` lets plain `http://` URLs work too.
 - Permissions: `INTERNET`, `ACCESS_NETWORK_STATE` and `CHANGE_NETWORK_STATE`. All three
   are normal permissions, granted without a prompt. The last two are needed for the Wi-Fi binding.
+- App-switch button only: `SYSTEM_ALERT_WINDOW` (special permission, the user grants it in
+  system settings; Play Console asks for a declaration), `FOREGROUND_SERVICE` and
+  `FOREGROUND_SERVICE_SPECIAL_USE` (the `specialUse` type also needs a Play Console
+  declaration; the subtype text is in the manifest). A `<queries>` block for
+  `MAIN`/`LAUNCHER` intents lets the app list and open other apps on Android 11+ without
+  `QUERY_ALL_PACKAGES`. Without `POST_NOTIFICATIONS` (never requested) the service
+  notification is hidden on Android 13+; the service runs anyway.
 
 ## Localization
 
@@ -136,6 +164,13 @@ Strings live in `values/` (en), `values-it/`, `values-de-rDE/`, `values-fr-rFR/`
   can bring it back.
 - `MainActivity` and `SecondActivity` are internal (`exported="false"`). Only
   `SplashScreenActivity` is the launcher.
+
+## Agent skills (`.claude/skills/`)
+
+- `finish-change`: checklist before you report a change as done or commit it (CI gate, stale
+  `src/`, preferences and locales, `/radio` contract, docs).
+- `device-test`: get an APK, install it with adb, and check each feature on a device.
+- `release`: version bump, tag, `release.yml`, and the state of the signing secrets.
 
 ## Conventions
 

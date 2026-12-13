@@ -34,4 +34,15 @@
     <!-- Info Preferences -->
     <string name="info_header">Informationen</string>
     <string name="version_title">App-Version</string>
+
+    <!-- App switch (floating button) -->
+    <string name="app_switch_header">App-Wechsel</string>
+    <string name="app_switch_button_title">Schwebende App-Wechsel-Taste</string>
+    <string name="app_switch_button_summary">Zeigt eine Taste über allen Apps. Tippen, um zwischen RB-Avionics und der Ziel-App zu wechseln. Lange drücken und ziehen, um sie zu verschieben. Benötigt die Berechtigung \"Über anderen Apps einblenden\".</string>
+    <string name="app_switch_target_title">Ziel-App</string>
+    <string name="app_switch_target_none">Keine Ziel-App gewählt: in den RB-Avionics-Einstellungen auswählen</string>
+    <string name="app_switch_launch_failed">Die Ziel-App kann nicht geöffnet werden</string>
+    <string name="app_switch_channel_name">App-Wechsel-Taste</string>
+    <string name="app_switch_notification_text">Die App-Wechsel-Taste ist aktiv</string>
+    <string name="app_switch_permission_toast">Erlaube \"Über anderen Apps einblenden\" für RB-Avionics und kehre dann zurück</string>
 </resources>

@@ -10,10 +10,12 @@ class RBApplication : Application() {
     // Keep a strong reference: SharedPreferences only holds listeners weakly
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
         if (key == SettingsConst.WIFI_ONLY) applyWifiOnly(prefs)
+        if (key == SettingsConst.APP_SWITCH_BUTTON) AppSwitchService.sync(this)
     }
 
     override fun onCreate() {
         super.onCreate()
+        registerActivityLifecycleCallbacks(AppForegroundTracker)
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         applyWifiOnly(prefs)
         prefs.registerOnSharedPreferenceChangeListener(prefsListener)

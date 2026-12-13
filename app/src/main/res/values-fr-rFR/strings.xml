@@ -34,4 +34,15 @@
     <!-- Info Preferences -->
     <string name="info_header">Informations</string>
     <string name="version_title">Version de l\'application</string>
+
+    <!-- App switch (floating button) -->
+    <string name="app_switch_header">Changement d\'app</string>
+    <string name="app_switch_button_title">Bouton flottant de changement d\'app</string>
+    <string name="app_switch_button_summary">Affiche un bouton par-dessus toutes les apps. Touchez-le pour passer de RB-Avionics à l\'app cible. Appui long puis glisser pour le déplacer. Nécessite l\'autorisation \"Superposition sur d\'autres apps\".</string>
+    <string name="app_switch_target_title">App cible</string>
+    <string name="app_switch_target_none">Aucune app cible : choisissez-la dans les paramètres de RB-Avionics</string>
+    <string name="app_switch_launch_failed">Impossible d\'ouvrir l\'app cible</string>
+    <string name="app_switch_channel_name">Bouton de changement d\'app</string>
+    <string name="app_switch_notification_text">Le bouton de changement d\'app est actif</string>
+    <string name="app_switch_permission_toast">Autorisez \"Superposition sur d\'autres apps\" pour RB-Avionics, puis revenez</string>
 </resources>

@@ -5,6 +5,18 @@
     <!-- Needed to bind the app to a Wi-Fi network that has no internet (RB access point) -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <!-- Optional floating app-switch button (AppSwitchService), off by default -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <!-- Lets the app-switch settings list launchable apps (e.g. EasyVFR4) and open them -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
 
     <application
         android:name=".RBApplication"
@@ -46,6 +58,14 @@
             android:exported="false"
             android:launchMode="singleTask"
             android:taskAffinity="cover.container" />
+        <service
+            android:name=".AppSwitchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating button, shown over other apps, that switches the pilot between this app and a chosen navigation app (e.g. EasyVFR4) with one tap." />
+        </service>
     </application>
 
 </manifest>

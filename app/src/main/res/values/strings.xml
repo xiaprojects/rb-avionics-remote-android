@@ -37,4 +37,15 @@
     <!-- Info Preferences -->
     <string name="info_header">Information</string>
     <string name="version_title">App Version</string>
+
+    <!-- App switch (floating button) -->
+    <string name="app_switch_header">App switch</string>
+    <string name="app_switch_button_title">Floating app-switch button</string>
+    <string name="app_switch_button_summary">Shows a button over all apps. Tap it to switch between RB-Avionics and the target app. Long-press, then drag, to move it. Needs the \"Display over other apps\" permission.</string>
+    <string name="app_switch_target_title">Target app</string>
+    <string name="app_switch_target_none">No target app set: choose one in RB-Avionics settings</string>
+    <string name="app_switch_launch_failed">Cannot open the target app</string>
+    <string name="app_switch_channel_name">App-switch button</string>
+    <string name="app_switch_notification_text">The app-switch button is active</string>
+    <string name="app_switch_permission_toast">Allow \"Display over other apps\" for RB-Avionics, then come back</string>
 </resources>

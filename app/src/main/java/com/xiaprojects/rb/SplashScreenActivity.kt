@@ -46,6 +46,8 @@ class SplashScreenActivity : ComponentActivity() {
         const val API_TIMEOUT = "apiTimeout"
         const val KEEP_SCREEN_ON = "keepScreenOn"
         const val WIFI_ONLY = "wifiOnly"
+        const val APP_SWITCH_BUTTON = "appSwitchButton"
+        const val APP_SWITCH_TARGET = "appSwitchTarget"
         const val DEFAULT_API_TIMEOUT_SECONDS = 10
     }
 

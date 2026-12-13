@@ -48,6 +48,26 @@
 
     <PreferenceCategory
         app:iconSpaceReserved="false"
+        app:title="@string/app_switch_header">
+
+        <SwitchPreferenceCompat
+            app:key="appSwitchButton"
+            app:title="@string/app_switch_button_title"
+            app:summary="@string/app_switch_button_summary"
+            app:iconSpaceReserved="false"
+            app:defaultValue="false" />
+
+        <ListPreference
+            app:key="appSwitchTarget"
+            app:dependency="appSwitchButton"
+            app:title="@string/app_switch_target_title"
+            app:iconSpaceReserved="false"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
         app:title="@string/setting_screen_header">
 
         <SeekBarPreference
